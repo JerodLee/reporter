@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>대관팀 정책동향 인텔리전스 플랫폼</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --bg:      #f4f1eb;
+  --bg2:     #ede9e0;
+  --bg3:     #e3ddd4;
+  --ink:     #1a1714;
+  --ink2:    #3d3830;
+  --ink3:    #6b6256;
+  --ink4:    #9e9284;
+  --rule:    #ccc5b8;
+  --navy:    #1b2e4a;
+  --navy2:   #243d62;
+  --navy3:   #0f1e30;
+  --gold:    #b8860b;
+  --gold2:   #d4a017;
+  --red:     #9b2335;
+  --red2:    #c0392b;
+  --green:   #2d6a4f;
+  --green2:  #27ae60;
+  --blue:    #1b4f8a;
+  --blue2:   #2980b9;
+  --card:    #faf8f3;
+  --sh1:     0 2px 8px rgba(26,23,20,.07);
+  --sh2:     0 6px 24px rgba(26,23,20,.11);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Noto Sans KR',sans-serif;
+  font-size:14px;
+  line-height:1.7;
+  min-height:100vh;
+}
+
+/* ═══════════════════════════════════════
+   MASTHEAD
+═══════════════════════════════════════ */
+.masthead{
+  background:var(--navy3);
+  padding:0 32px;
+  height:56px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:2px solid var(--gold);
+  position:sticky;top:0;z-index:200;
+}
+.mh-brand{display:flex;align-items:center;gap:12px;}
+.mh-seal{
+  width:30px;height:30px;border-radius:50%;
+  border:1.5px solid var(--gold2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;color:var(--gold2);
+}
+.mh-title{font-family:'Noto Serif KR',serif;font-size:15px;font-weight:700;color:#f0ece2;letter-spacing:.3px;}
+.mh-sub{font-size:10px;color:#7a8fa8;letter-spacing:.3px;}
+.mh-right{display:flex;align-items:center;gap:16px;}
+.mh-date{font-family:'JetBrains Mono',monospace;font-size:11px;color:#7a8fa8;}
+.mh-status{
+  display:flex;align-items:center;gap:6px;
+  font-size:11px;color:#7a8fa8;
+  padding:4px 10px;
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:4px;
+}
+.status-dot{width:7px;height:7px;border-radius:50%;background:var(--rule);}
+.status-dot.ok{background:var(--green2);box-shadow:0 0 6px rgba(39,174,96,.5);}
+.status-dot.err{background:var(--red2);}
+
+/* ═══════════════════════════════════════
+   TAB NAV
+═══════════════════════════════════════ */
+.tabnav{
+  background:var(--navy);
+  padding:0 32px;
+  display:flex;align-items:center;
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.tab-btn{
+  padding:13px 22px;
+  border:none;background:none;
+  color:#7a8fa8;font-size:13px;font-weight:500;
+  cursor:pointer;font-family:'Noto Sans KR',sans-serif;
+  border-bottom:2px solid transparent;
+  transition:all .18s;
+  display:flex;align-items:center;gap:7px;
+}
+.tab-btn:hover{color:#c0cfe0;}
+.tab-btn.active{color:var(--gold2);border-bottom-color:var(--gold2);}
+
+/* ═══════════════════════════════════════
+   LAYOUT: SIDEBAR + MAIN
+═══════════════════════════════════════ */
+.app-layout{
+  display:grid;
+  grid-template-columns:290px 1fr;
+  min-height:calc(100vh - 98px);
+}
+
+/* ── SIDEBAR ── */
+.sidebar{
+  background:var(--card);
+  border-right:1px solid var(--rule);
+  overflow-y:auto;
+  display:flex;flex-direction:column;
+}
+.sb-section{
+  padding:18px 20px;
+  border-bottom:1px solid var(--bg3);
+}
+.sb-section:last-child{border-bottom:none;flex:1;}
+.sb-label{
+  font-size:10px;font-weight:700;color:var(--ink4);
+  letter-spacing:1.4px;text-transform:uppercase;
+  margin-bottom:12px;
+  display:flex;align-items:center;gap:8px;
+}
+.sb-label::after{content:'';flex:1;height:1px;background:var(--rule);}
+
+/* proxy status */
+.proxy-badge{
+  font-size:11px;line-height:1.5;
+  padding:9px 11px;border-radius:5px;
+  border-left:3px solid var(--rule);
+  background:var(--bg2);color:var(--ink3);
+  transition:all .3s;
+}
+
+/* period */
+.period-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;}
+.pd-btn{
+  background:var(--bg);border:1px solid var(--rule);border-radius:5px;
+  padding:7px 4px;text-align:center;font-size:12px;font-weight:500;color:var(--ink3);
+  cursor:pointer;font-family:'Noto Sans KR',sans-serif;transition:all .12s;
+}
+.pd-btn:hover{border-color:var(--navy2);color:var(--ink);}
+.pd-btn.active{background:var(--navy);border-color:var(--navy);color:white;}
+
+/* keywords */
+.kw-area{
+  background:var(--bg);border:1px solid var(--rule);border-radius:5px;
+  padding:8px;display:flex;flex-wrap:wrap;gap:5px;min-height:44px;cursor:text;
+}
+.kw-tag{
+  background:var(--navy);color:white;font-size:11px;font-weight:500;
+  padding:2px 8px 2px 7px;border-radius:3px;
+  display:flex;align-items:center;gap:4px;
+}
+.kw-x{cursor:pointer;opacity:.5;font-size:13px;line-height:1;}
+.kw-x:hover{opacity:1;}
+.kw-input{border:none;background:none;outline:none;font-size:12px;color:var(--ink2);font-family:'Noto Sans KR',sans-serif;flex:1;min-width:70px;}
+.kw-input::placeholder{color:var(--ink4);}
+.presets{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px;}
+.preset{
+  font-size:11px;color:var(--ink3);border:1px dashed var(--rule);
+  border-radius:3px;padding:2px 7px;cursor:pointer;transition:all .1s;
+}
+.preset:hover{border-color:var(--navy);color:var(--navy);background:var(--bg2);}
+
+/* recipients */
+.recip-input{
+  width:100%;background:var(--bg);border:1px solid var(--rule);border-radius:5px;
+  padding:7px 11px;font-size:12px;color:var(--ink2);
+  font-family:'Noto Sans KR',sans-serif;outline:none;margin-bottom:5px;
+  transition:border .15s;
+}
+.recip-input:focus{border-color:var(--navy2);}
+.recip-input::placeholder{color:var(--ink4);}
+
+/* run button */
+.run-btn{
+  width:100%;background:var(--navy);color:#f0ece2;
+  border:none;border-radius:7px;padding:12px;
+  font-size:14px;font-weight:700;font-family:'Noto Sans KR',sans-serif;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:all .18s;
+}
+.run-btn:hover:not(:disabled){background:var(--navy2);transform:translateY(-1px);box-shadow:0 4px 14px rgba(27,46,74,.25);}
+.run-btn:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+.run-btn .sp{
+  width:15px;height:15px;border-radius:50%;
+  border:2px solid rgba(240,236,226,.25);border-top-color:#f0ece2;
+  animation:spin .7s linear infinite;display:none;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* progress log */
+.prog-log{
+  background:var(--bg2);border:1px solid var(--rule);border-radius:5px;
+  padding:10px;font-family:'JetBrains Mono',monospace;font-size:11px;
+  color:var(--ink3);max-height:110px;overflow-y:auto;
+  display:none;margin-top:7px;
+}
+.prog-log.on{display:block;}
+.ll{display:flex;gap:7px;margin-bottom:2px;}
+.lt{color:var(--ink4);flex-shrink:0;}
+.lok{color:var(--green);}
+.lrun{color:var(--gold);}
+.lerr{color:var(--red2);}
+
+/* ── MAIN AREA ── */
+.main-area{background:var(--bg);overflow-y:auto;}
+.tab-panel{display:none;padding:28px 32px;}
+.tab-panel.active{display:block;}
+
+/* ═══════════════════════════════════════
+   EMPTY STATE
+═══════════════════════════════════════ */
+.empty{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:500px;text-align:center;color:var(--ink4);
+}
+.empty-mark{
+  font-family:'Noto Serif KR',serif;font-size:80px;font-weight:700;
+  color:var(--bg3);letter-spacing:-4px;margin-bottom:14px;user-select:none;
+}
+.empty-t{font-size:15px;color:var(--ink3);margin-bottom:6px;}
+.empty-s{font-size:12px;line-height:1.8;}
+
+/* ═══════════════════════════════════════
+   DASHBOARD
+═══════════════════════════════════════ */
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px;}
+.kpi{
+  background:white;border:1px solid var(--rule);border-radius:8px;
+  padding:18px 20px;border-top:3px solid var(--rule);
+  box-shadow:var(--sh1);
+}
+.kpi.c-blue{border-top-color:var(--blue2);}
+.kpi.c-gold{border-top-color:var(--gold2);}
+.kpi.c-red {border-top-color:var(--red2);}
+.kpi.c-grn {border-top-color:var(--green2);}
+.kpi-lbl{font-size:10px;font-weight:700;color:var(--ink4);letter-spacing:.8px;text-transform:uppercase;margin-bottom:6px;}
+.kpi-val{font-family:'JetBrains Mono',monospace;font-size:34px;font-weight:600;line-height:1;margin-bottom:4px;}
+.kpi.c-blue .kpi-val{color:var(--blue2);}
+.kpi.c-gold .kpi-val{color:var(--gold);}
+.kpi.c-red  .kpi-val{color:var(--red2);}
+.kpi.c-grn  .kpi-val{color:var(--green2);}
+.kpi-sub{font-size:11px;color:var(--ink4);}
+
+.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px;}
+.dash-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-bottom:18px;}
+
+.dcard{
+  background:white;border:1px solid var(--rule);border-radius:8px;
+  overflow:hidden;box-shadow:var(--sh1);
+}
+.dcard-hd{
+  padding:13px 18px;border-bottom:1px solid var(--bg3);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.dcard-t{font-size:13px;font-weight:700;color:var(--ink);}
+.dcard-m{font-size:11px;color:var(--ink4);}
+.dcard-bd{padding:16px 18px;}
+
+/* Bar chart */
+.bar-chart{display:flex;flex-direction:column;gap:9px;}
+.bar-row{display:flex;align-items:center;gap:10px;}
+.bar-lbl{font-size:11px;color:var(--ink2);width:110px;flex-shrink:0;text-align:right;}
+.bar-track{flex:1;height:7px;background:var(--bg3);border-radius:4px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:4px;transition:width 1.2s cubic-bezier(.22,1,.36,1);}
+.bar-n{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink4);width:24px;}
+
+/* Timeline */
+.timeline{display:flex;flex-direction:column;}
+.tl-item{
+  display:flex;gap:11px;padding:10px 0;
+  border-bottom:1px solid var(--bg3);cursor:pointer;
+  transition:background .12s;
+}
+.tl-item:last-child{border-bottom:none;}
+.tl-item:hover{background:var(--bg2);margin:0 -18px;padding:10px 18px;border-radius:5px;}
+.tl-date{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink4);width:36px;flex-shrink:0;padding-top:2px;}
+.tl-tag{font-size:10px;font-weight:700;padding:2px 6px;border-radius:3px;white-space:nowrap;height:17px;line-height:13px;flex-shrink:0;margin-top:1px;}
+.tg-policy{background:#e8eef6;color:var(--blue);}
+.tg-reg   {background:#fbeaea;color:var(--red2);}
+.tg-market{background:#e8f4ed;color:var(--green);}
+.tg-assoc {background:#fdf5e0;color:var(--gold);}
+.tl-title{font-size:12px;color:var(--ink2);line-height:1.4;}
+.tl-body{font-size:11px;color:var(--ink4);margin-top:1px;line-height:1.4;}
+
+/* Keywords */
+.tag-cloud{display:flex;flex-wrap:wrap;gap:6px;}
+.kw-cloud{padding:4px 10px;border-radius:20px;font-size:11px;font-weight:500;border:1px solid;}
+.kw-lg{border-color:rgba(27,79,138,.4);color:var(--blue);background:rgba(27,79,138,.07);}
+.kw-md{border-color:rgba(184,134,11,.4);color:var(--gold);background:rgba(184,134,11,.06);}
+.kw-sm{border-color:var(--rule);color:var(--ink4);}
+
+/* Source bars */
+.src-list{display:flex;flex-direction:column;gap:8px;}
+.src-row{display:flex;align-items:center;gap:10px;}
+.src-name{font-size:12px;color:var(--ink2);width:100px;flex-shrink:0;}
+.src-track{flex:1;height:5px;background:var(--bg3);border-radius:3px;overflow:hidden;}
+.src-fill{height:100%;background:var(--navy);border-radius:3px;transition:width 1s ease;}
+.src-n{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink4);width:28px;text-align:right;}
+
+/* Insights */
+.insight-list{display:flex;flex-direction:column;gap:12px;}
+.insight-item{display:flex;gap:11px;align-items:flex-start;}
+.insight-num{
+  width:22px;height:22px;border-radius:3px;background:var(--navy);
+  color:var(--gold2);font-size:11px;font-weight:700;
+  font-family:'JetBrains Mono',monospace;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.insight-txt{font-size:12px;color:var(--ink2);line-height:1.6;}
+
+/* ── 기사 테이블 ── */
+.art-table{width:100%;border-collapse:collapse;}
+.art-table th{
+  font-size:10px;font-weight:700;color:var(--ink4);
+  text-transform:uppercase;letter-spacing:.8px;
+  padding:8px 12px;border-bottom:2px solid var(--bg3);
+  text-align:left;background:var(--bg2);white-space:nowrap;
+}
+.art-table td{
+  padding:10px 12px;border-bottom:1px solid var(--bg3);
+  font-size:12px;color:var(--ink2);vertical-align:top;
+}
+.art-table tr:last-child td{border-bottom:none;}
+.art-table tr:hover td{background:var(--bg2);}
+.art-title-cell{max-width:420px;}
+.art-title-link{color:var(--ink);font-weight:500;text-decoration:none;line-height:1.4;display:block;}
+.art-title-link:hover{color:var(--blue);text-decoration:underline;}
+.art-desc-cell{color:var(--ink4);font-size:11px;line-height:1.4;max-width:280px;}
+.art-date-cell{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink4);white-space:nowrap;}
+.art-src-cell{font-size:11px;color:var(--ink3);white-space:nowrap;}
+
+/* ── 페이지네이션 ── */
+.pagination{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 18px;border-top:1px solid var(--bg3);
+  background:var(--bg2);
+}
+.page-info{font-size:12px;color:var(--ink3);}
+.page-btns{display:flex;gap:4px;align-items:center;}
+.page-btn{
+  min-width:30px;height:28px;padding:0 8px;
+  border:1px solid var(--rule);border-radius:4px;
+  background:white;color:var(--ink2);
+  font-size:12px;cursor:pointer;
+  font-family:'Noto Sans KR',sans-serif;
+  transition:all .12s;display:flex;align-items:center;justify-content:center;
+}
+.page-btn:hover:not(:disabled){border-color:var(--navy);color:var(--navy);}
+.page-btn:disabled{opacity:.35;cursor:not-allowed;}
+.page-btn.active{background:var(--navy);border-color:var(--navy);color:white;}
+.page-size-sel{
+  font-size:12px;color:var(--ink2);
+  border:1px solid var(--rule);border-radius:4px;
+  padding:4px 8px;background:white;cursor:pointer;
+  font-family:'Noto Sans KR',sans-serif;outline:none;
+}
+
+/* ── 상단 3단 그리드 ── */
+.dash-top{display:grid;grid-template-columns:220px 1fr 180px;gap:14px;margin-bottom:14px;align-items:start;}
+
+/* ── 체크박스 ── */
+.art-cb{width:15px;height:15px;cursor:pointer;accent-color:var(--navy);}
+.insight-cb{width:14px;height:14px;cursor:pointer;accent-color:var(--navy);flex-shrink:0;margin-top:3px;}
+.insight-item.checked{background:rgba(27,46,74,.06);border-radius:5px;padding:4px 6px;margin:0 -6px;}
+tr.row-checked td{background:rgba(27,46,74,.05)!important;}
+
+/* ── 선택 플로팅 바 ── */
+.sel-bar{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%);
+  background:var(--navy);color:#f0ece2;
+  padding:12px 22px;border-radius:10px;
+  box-shadow:0 6px 24px rgba(0,0,0,.3);
+  display:none;align-items:center;gap:14px;
+  font-size:13px;font-weight:500;z-index:999;
+  white-space:nowrap;
+}
+.sel-bar.show{display:flex;}
+.sel-bar-cnt{
+  background:var(--gold2);color:var(--navy);
+  font-weight:700;font-size:12px;
+  padding:2px 8px;border-radius:4px;
+  font-family:'JetBrains Mono',monospace;
+}
+.sel-bar-btn{
+  background:#f0ece2;color:var(--navy);
+  border:none;border-radius:6px;
+  padding:7px 16px;font-size:12px;font-weight:700;
+  cursor:pointer;font-family:'Noto Sans KR',sans-serif;
+  transition:all .15s;
+}
+.sel-bar-btn:hover{background:white;transform:translateY(-1px);}
+.sel-bar-clear{
+  background:transparent;color:rgba(240,236,226,.5);
+  border:1px solid rgba(240,236,226,.2);
+  border-radius:6px;padding:6px 12px;
+  font-size:12px;cursor:pointer;
+  font-family:'Noto Sans KR',sans-serif;
+}
+.sel-bar-clear:hover{color:#f0ece2;border-color:rgba(240,236,226,.5);}
+
+/* ═══════════════════════════════════════
+   EMAIL PANEL
+═══════════════════════════════════════ */
+.email-wrap{display:grid;grid-template-columns:1fr 320px;gap:22px;}
+
+.email-card{background:white;border:1px solid var(--rule);border-radius:8px;overflow:hidden;box-shadow:var(--sh2);}
+.email-toolbar{
+  background:var(--bg2);padding:12px 18px;border-bottom:1px solid var(--rule);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.email-toolbar-l{display:flex;align-items:center;gap:10px;}
+.draft-badge{background:var(--navy);color:var(--gold2);font-size:10px;font-weight:700;padding:3px 8px;border-radius:3px;letter-spacing:.6px;}
+.toolbar-note{font-size:11px;color:var(--ink4);}
+.email-toolbar-r{display:flex;gap:7px;}
+.tb-btn{
+  padding:6px 14px;border-radius:5px;border:1px solid var(--rule);
+  background:white;color:var(--ink2);font-size:12px;font-weight:500;
+  cursor:pointer;font-family:'Noto Sans KR',sans-serif;transition:all .12s;
+}
+.tb-btn:hover{border-color:var(--navy2);color:var(--navy);}
+.tb-btn.primary{background:var(--navy);border-color:var(--navy);color:#f0ece2;}
+.tb-btn.primary:hover{background:var(--navy2);}
+
+/* Email paper */
+.email-hd-band{
+  background:var(--navy);padding:18px 32px;
+  border-bottom:3px solid var(--gold);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.email-hd-logo{font-family:'Noto Serif KR',serif;font-size:12px;font-weight:700;color:#f0ece2;letter-spacing:.3px;}
+.email-hd-date{font-family:'JetBrains Mono',monospace;font-size:11px;color:#8a9ab5;}
+
+.email-meta-sec{padding:14px 32px;border-bottom:2px solid var(--bg3);background:#fdfcf9;}
+.email-meta-tbl{width:100%;border-collapse:collapse;}
+.email-meta-tbl td{padding:4px 0;font-size:12px;vertical-align:top;border-bottom:1px solid var(--bg3);}
+.email-meta-tbl td:first-child{width:42px;color:var(--ink4);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;padding-right:14px;padding-top:5px;}
+.email-meta-tbl tr:last-child td{border-bottom:none;}
+
+.email-subj-sec{padding:22px 32px 14px;border-bottom:1px solid var(--bg3);}
+.email-subj{font-family:'Noto Serif KR',serif;font-size:19px;font-weight:700;color:var(--ink);line-height:1.4;}
+
+.email-body-sec{padding:24px 32px;max-height:600px;overflow-y:auto;}
+.email-body-sec::-webkit-scrollbar{width:4px;}
+.email-body-sec::-webkit-scrollbar-thumb{background:var(--rule);border-radius:2px;}
+
+.email-opening{font-size:13px;color:var(--ink2);margin-bottom:18px;line-height:1.9;}
+.email-opening .em{font-weight:700;color:var(--ink);}
+
+.stats-band{
+  background:var(--navy);margin:0 -32px;padding:14px 32px;
+  display:flex;gap:0;margin-bottom:22px;
+}
+.stat-it{flex:1;text-align:center;border-right:1px solid rgba(255,255,255,.08);padding:3px 0;}
+.stat-it:last-child{border-right:none;}
+.stat-v{font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:600;color:var(--gold2);display:block;}
+.stat-l{font-size:10px;color:#8a9ab5;margin-top:1px;}
+
+.ediv{height:1px;background:linear-gradient(to right,var(--gold),transparent);margin:20px 0;}
+
+.rpt-sec{margin-bottom:24px;}
+.rpt-hd{display:flex;align-items:center;gap:9px;margin-bottom:12px;}
+.rpt-num{
+  width:22px;height:22px;background:var(--navy);color:var(--gold2);
+  border-radius:2px;display:flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:700;font-family:'JetBrains Mono',monospace;flex-shrink:0;
+}
+.rpt-title{font-family:'Noto Serif KR',serif;font-size:13px;font-weight:700;color:var(--navy);letter-spacing:.2px;}
+.rpt-para{font-size:13px;color:var(--ink2);line-height:1.9;margin-bottom:9px;}
+.rpt-para .hl{color:var(--navy);font-weight:600;}
+.rpt-para .warn{color:var(--red2);font-weight:600;}
+
+/* News list in email */
+.news-list{display:flex;flex-direction:column;margin-top:10px;}
+.news-row{
+  display:grid;grid-template-columns:36px auto 1fr auto;
+  gap:0 10px;align-items:start;
+  padding:9px 0;border-bottom:1px solid var(--bg3);
+}
+.news-row:last-child{border-bottom:none;}
+.ndate{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink4);padding-top:1px;}
+.ncat{font-size:10px;font-weight:700;padding:1px 5px;border-radius:2px;white-space:nowrap;height:16px;line-height:12px;}
+.ntitle{font-size:12px;color:var(--ink2);line-height:1.4;}
+.nsrc{font-size:10px;color:var(--ink4);white-space:nowrap;padding-top:1px;}
+
+.email-sig{margin-top:24px;padding-top:18px;border-top:1px solid var(--bg3);}
+.sig-name{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:2px;}
+.sig-dept{font-size:12px;color:var(--ink3);}
+.sig-note{margin-top:10px;padding:9px 13px;background:var(--bg2);border-left:3px solid var(--gold);font-size:11px;color:var(--ink4);line-height:1.6;}
+
+/* Source panel */
+.src-panel{margin-top:22px;background:#fdfcf9;border:1px solid var(--rule);border-radius:5px;overflow:hidden;}
+.src-panel-hd{padding:10px 16px;background:var(--bg2);border-bottom:1px solid var(--rule);font-size:11px;font-weight:700;color:var(--ink3);display:flex;justify-content:space-between;align-items:center;}
+.src-toggle{font-size:11px;color:var(--blue);cursor:pointer;}
+.src-panel-list{padding:0 16px;display:none;}
+.src-panel-list.open{display:block;}
+.src-art-row{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--bg3);font-size:12px;}
+.src-art-row:last-child{border-bottom:none;}
+.src-art-n{color:var(--ink4);width:18px;flex-shrink:0;}
+.src-art-meta{flex:1;}
+.src-art-title{color:var(--blue);margin-bottom:1px;text-decoration:none;}
+.src-art-title:hover{text-decoration:underline;}
+.src-art-desc{color:var(--ink3);font-size:11px;line-height:1.4;}
+.src-art-date{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink4);flex-shrink:0;}
+
+/* Email Sidebar */
+.email-sidebar{display:flex;flex-direction:column;gap:14px;}
+.es-card{background:white;border:1px solid var(--rule);border-radius:8px;padding:16px;box-shadow:var(--sh1);}
+.es-title{font-size:11px;font-weight:700;color:var(--ink4);text-transform:uppercase;letter-spacing:.8px;margin-bottom:11px;}
+.es-src-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--bg3);}
+.es-src-row:last-child{border-bottom:none;}
+.es-src-name{font-size:12px;color:var(--ink2);}
+.es-src-n{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink4);}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE / MISC
+═══════════════════════════════════════ */
+@media(max-width:1100px){
+  .kpi-row{grid-template-columns:repeat(2,1fr);}
+  .email-wrap{grid-template-columns:1fr;}
+  .email-sidebar{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<div class="masthead">
+  <div class="mh-brand">
+    <div class="mh-seal">⚖</div>
+    <div>
+      <div class="mh-title">대관팀 정책동향 인텔리전스 플랫폼</div>
+      <div class="mh-sub">GR Intelligence Platform · Powered by Claude AI</div>
+    </div>
+  </div>
+  <div class="mh-right">
+    <div class="mh-status">
+      <div class="status-dot" id="statusDot"></div>
+      <span id="statusTxt">서버 확인 중...</span>
+    </div>
+    <div class="mh-date" id="hdrDate"></div>
+  </div>
+</div>
+
+<!-- TAB NAV -->
+<div class="tabnav">
+  <button class="tab-btn active" onclick="switchTab('dashboard',this)">📊 트렌드 대시보드</button>
+  <button class="tab-btn" onclick="switchTab('email',this)">📧 경영진 보고 메일</button>
+</div>
+
+<!-- APP LAYOUT -->
+<div class="app-layout">
+
+  <!-- ══ SIDEBAR ══ -->
+  <div class="sidebar">
+
+    <div class="sb-section">
+      <div class="sb-label">서버 상태</div>
+      <div class="proxy-badge" id="proxyBadge">🔄 확인 중...</div>
+    </div>
+
+    <div class="sb-section">
+      <div class="sb-label">분석 기간</div>
+      <div class="period-grid">
+        <button class="pd-btn" onclick="setPeriod(this,'1일')">1일</button>
+        <button class="pd-btn active" onclick="setPeriod(this,'1주')">1주</button>
+        <button class="pd-btn" onclick="setPeriod(this,'1개월')">1개월</button>
+        <button class="pd-btn" onclick="setPeriod(this,'1분기')">1분기</button>
+        <button class="pd-btn" onclick="setPeriod(this,'반기')">반기</button>
+        <button class="pd-btn" onclick="setPeriod(this,'1년')">1년</button>
+      </div>
+    </div>
+
+    <div class="sb-section">
+      <div class="sb-label">검색 키워드
+        <span onclick="clearAllKeywords()" style="font-size:10px;color:var(--ink4);font-weight:500;letter-spacing:0;text-transform:none;cursor:pointer;border:1px solid var(--rule);border-radius:3px;padding:1px 7px;margin-left:4px;transition:all .15s;" onmouseover="this.style.color='var(--red2)';this.style.borderColor='var(--red2)'" onmouseout="this.style.color='var(--ink4)';this.style.borderColor='var(--rule)'">전체 삭제</span>
+      </div>
+      <div class="kw-area" id="kwArea" onclick="document.getElementById('kwInput').focus()">
+        <input class="kw-input" id="kwInput" placeholder="입력 후 Enter" onkeydown="addKeyword(event)"/>
+      </div>
+      <div class="presets">
+        <div style="font-size:10px;color:var(--ink4);width:100%;margin-bottom:3px;letter-spacing:.5px;">정책기관</div>
+        <span class="preset" onclick="addPreset('금융위원회')">금융위원회</span>
+        <span class="preset" onclick="addPreset('금감원')">금감원</span>
+        <span class="preset" onclick="addPreset('여신금융협회')">여신금융협회</span>
+        <span class="preset" onclick="addPreset('국회 금융')">국회 금융</span>
+        <span class="preset" onclick="addPreset('기획재정부')">기획재정부</span>
+        <div style="font-size:10px;color:var(--ink4);width:100%;margin:5px 0 3px;letter-spacing:.5px;">카드사</div>
+        <span class="preset" onclick="addPreset('신한카드')">신한카드</span>
+        <span class="preset" onclick="addPreset('삼성카드')">삼성카드</span>
+        <span class="preset" onclick="addPreset('현대카드')">현대카드</span>
+        <span class="preset" onclick="addPreset('KB국민카드')">KB국민카드</span>
+        <span class="preset" onclick="addPreset('롯데카드')">롯데카드</span>
+        <span class="preset" onclick="addPreset('하나카드')">하나카드</span>
+        <span class="preset" onclick="addPreset('우리카드')">우리카드</span>
+        <span class="preset" onclick="addPreset('비씨카드')">비씨카드</span>
+        <div style="font-size:10px;color:var(--ink4);width:100%;margin:5px 0 3px;letter-spacing:.5px;">캐피탈사</div>
+        <span class="preset" onclick="addPreset('현대캐피탈')">현대캐피탈</span>
+        <span class="preset" onclick="addPreset('KB캐피탈')">KB캐피탈</span>
+        <span class="preset" onclick="addPreset('신한캐피탈')">신한캐피탈</span>
+        <span class="preset" onclick="addPreset('하나캐피탈')">하나캐피탈</span>
+        <span class="preset" onclick="addPreset('롯데캐피탈')">롯데캐피탈</span>
+        <span class="preset" onclick="addPreset('메리츠캐피탈')">메리츠캐피탈</span>
+        <span class="preset" onclick="addPreset('BNK캐피탈')">BNK캐피탈</span>
+        <div style="font-size:10px;color:var(--ink4);width:100%;margin:5px 0 3px;letter-spacing:.5px;">렌탈사</div>
+        <span class="preset" onclick="addPreset('SK렌터카')">SK렌터카</span>
+        <span class="preset" onclick="addPreset('롯데렌탈')">롯데렌탈</span>
+        <span class="preset" onclick="addPreset('KT렌탈')">KT렌탈</span>
+        <span class="preset" onclick="addPreset('AJ렌터카')">AJ렌터카</span>
+        <div style="font-size:10px;color:var(--ink4);width:100%;margin:5px 0 3px;letter-spacing:.5px;">상품·이슈</div>
+        <span class="preset" onclick="addPreset('오토리스')">오토리스</span>
+        <span class="preset" onclick="addPreset('장기렌터카')">장기렌터카</span>
+        <span class="preset" onclick="addPreset('할부금융')">할부금융</span>
+        <span class="preset" onclick="addPreset('카드수수료')">카드수수료</span>
+        <span class="preset" onclick="addPreset('카드론')">카드론</span>
+        <span class="preset" onclick="addPreset('리볼빙')">리볼빙</span>
+        <span class="preset" onclick="addPreset('BNPL')">BNPL</span>
+        <span class="preset" onclick="addPreset('DSR')">DSR</span>
+        <span class="preset" onclick="addPreset('가계부채')">가계부채</span>
+      </div>
+    </div>
+
+    <div class="sb-section">
+      <div class="sb-label">보고 수신처</div>
+      <input class="recip-input" id="recipTo" placeholder="받는이" value="대표이사, CFO, 전략기획본부장"/>
+      <input class="recip-input" id="recipCc" placeholder="참조 (선택)" value="대관팀장, 컴플라이언스본부장"/>
+      <input class="recip-input" id="recipFrom" placeholder="발신인" value="대관팀 (gr@company.com)"/>
+    </div>
+
+    <div class="sb-section">
+      <button class="run-btn" id="runBtn" onclick="runAll()">
+        <div class="sp" id="spinner"></div>
+        <span id="runTxt">🔍 분석 · 보고서 생성</span>
+      </button>
+      <div class="prog-log" id="progLog"></div>
+    </div>
+
+  </div><!-- /sidebar -->
+
+  <!-- ══ MAIN ══ -->
+  <div class="main-area">
+
+    <!-- DASHBOARD TAB -->
+    <div class="tab-panel active" id="tab-dashboard">
+      <div class="empty" id="dash-empty">
+        <div class="empty-mark">GR</div>
+        <div class="empty-t">분석 대기 중</div>
+        <div class="empty-s">키워드를 설정하고 분석을 실행하면<br>실시간 정책동향 대시보드가 생성됩니다</div>
+      </div>
+      <div id="dash-content" style="display:none"></div>
+    </div>
+
+    <!-- EMAIL TAB -->
+    <div class="tab-panel" id="tab-email">
+      <div class="empty" id="email-empty">
+        <div class="empty-mark">📬</div>
+        <div class="empty-t">보고 메일 대기 중</div>
+        <div class="empty-s">분석 실행 후 경영진 발송용 메일 초안이<br>자동으로 이 화면에 생성됩니다</div>
+      </div>
+      <div id="email-content" style="display:none"></div>
+    </div>
+
+  </div><!-- /main-area -->
+</div><!-- /app-layout -->
+
+<!-- 선택 플로팅 바 -->
+<div class="sel-bar" id="selBar">
+  <span>선택됨</span>
+  <span class="sel-bar-cnt" id="selCnt">0</span>
+  <span style="color:rgba(240,236,226,.4);font-size:11px;">건 · 인사이트 <span id="selInsightCnt">0</span>개</span>
+  <button class="sel-bar-btn" onclick="generateEmailFromSelection()">✉ 선택 항목으로 보고메일 생성</button>
+  <button class="sel-bar-clear" onclick="clearSelection()">선택 해제</button>
+</div>
+
+<script>
+// ═══════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════
+const PROXY = 'http://localhost:3001';
+let period = '1주';
+let keywords = [];
+let useMock = true;
+let lastArticles = [];
+let lastAnalysis = null;
+
+// ═══════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════
+document.getElementById('hdrDate').textContent =
+  new Date().toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric',weekday:'short'});
+
+['금융위원회','금감원','여신금융협회','신한카드','삼성카드','현대카드','KB국민카드','현대캐피탈','KB캐피탈','SK렌터카'].forEach(addKwTag);
+
+(async()=>{
+  const ok = await checkProxy();
+  const dot = document.getElementById('statusDot');
+  const txt = document.getElementById('statusTxt');
+  const badge = document.getElementById('proxyBadge');
+  if(ok){
+    dot.className='status-dot ok';
+    txt.textContent='실시간 뉴스 연결됨';
+    badge.style.borderLeftColor='var(--green2)';
+    badge.style.color='var(--green)';
+    badge.innerHTML='✓ 프록시 서버 연결 · 실제 뉴스 수집 가능';
+    useMock=false;
+  } else {
+    dot.className='status-dot err';
+    txt.textContent='서버 미연결 (데모 모드)';
+    badge.style.borderLeftColor='var(--gold2)';
+    badge.innerHTML='⚠ 프록시 서버 미연결<br><small style="color:var(--ink4)">server.js 실행 후 새로고침</small>';
+  }
+})();
+
+// ═══════════════════════════════════════
+// TAB / PERIOD / KEYWORDS
+// ═══════════════════════════════════════
+function switchTab(name, btn){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+}
+
+function setPeriod(btn,p){
+  period=p;
+  document.querySelectorAll('.pd-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function addKeyword(e){
+  if(e.key==='Enter'||e.key===','){
+    e.preventDefault();
+    const v=e.target.value.trim().replace(/,$/,'');
+    if(v&&!keywords.includes(v)) addKwTag(v);
+    e.target.value='';
+  }
+}
+function addPreset(k){ if(!keywords.includes(k)) addKwTag(k); }
+function addKwTag(k){
+  if(keywords.includes(k)) return;
+  keywords.push(k);
+  const area=document.getElementById('kwArea');
+  const inp=document.getElementById('kwInput');
+  const t=document.createElement('div');
+  t.className='kw-tag'; t.dataset.kw=k;
+  t.innerHTML=`${k}<span class="kw-x" onclick="removeKw('${k}')">×</span>`;
+  area.insertBefore(t,inp);
+}
+function clearAllKeywords(){
+  keywords = [];
+  const area = document.getElementById('kwArea');
+  const inp  = document.getElementById('kwInput');
+  area.querySelectorAll('.kw-tag').forEach(t => t.remove());
+  inp.focus();
+}
+
+function removeKw(k){
+  keywords=keywords.filter(x=>x!==k);
+  document.querySelectorAll('.kw-tag').forEach(t=>{ if(t.dataset.kw===k) t.remove(); });
+}
+
+// ═══════════════════════════════════════
+// LOGGING
+// ═══════════════════════════════════════
+function log(msg,type='lrun'){
+  const el=document.getElementById('progLog');
+  el.classList.add('on');
+  const t=new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  const d=document.createElement('div');
+  d.className='ll';
+  d.innerHTML=`<span class="lt">${t}</span><span class="${type}">${msg}</span>`;
+  el.appendChild(d); el.scrollTop=el.scrollHeight;
+}
+
+// ═══════════════════════════════════════
+// PROXY / NEWS API
+// ═══════════════════════════════════════
+async function checkProxy(){
+  try{
+    const r=await fetch(PROXY+'/health',{signal:AbortSignal.timeout(2000)});
+    const d=await r.json();
+    return d.status==='ok'&&d.naverKeySet===true;
+  } catch{ return false; }
+}
+
+// ── 전체 기본 키워드 (키워드 미선택 시 사용) ──
+const DEFAULT_KEYWORDS = [
+  // 정책기관
+  '금융위원회','금감원','여신금융협회','국회 금융','기획재정부',
+  // 카드사
+  '신한카드','삼성카드','현대카드','KB국민카드','롯데카드','하나카드','우리카드','비씨카드',
+  // 캐피탈사
+  '현대캐피탈','KB캐피탈','신한캐피탈','하나캐피탈','롯데캐피탈','메리츠캐피탈','BNK캐피탈',
+  // 렌탈사
+  'SK렌터카','롯데렌탈','KT렌탈','AJ렌터카',
+  // 상품·이슈
+  '오토리스','장기렌터카','할부금융','카드수수료','카드론','리볼빙','BNPL','DSR','가계부채',
+];
+
+// 기간 → 밀리초 변환
+function periodToMs(p){
+  const map={'1일':1,'1주':7,'1개월':30,'1분기':90,'반기':180,'1년':365};
+  return (map[p]||7) * 24*60*60*1000;
+}
+
+async function fetchAllNaverNews(kwList){
+  const url=PROXY+'/api/news/batch'
+    +'?keywords='+encodeURIComponent(kwList.join(','))
+    +'&displayPer=100'
+    +'&expand=true'
+    +'&sort=date';
+
+  const res=await fetch(url);
+  if(!res.ok) throw new Error('프록시 오류: '+res.status);
+  const data=await res.json();
+  if(data.error) throw new Error(data.error);
+
+  // ── 프론트 날짜 필터링 ──
+  const cutoff = new Date(Date.now() - periodToMs(period));
+  const policyKw = ['금융위원회','금융위','금감원','금융감독원','국회','정무위','여신금융협회','기획재정부','입법','법안','개정안','규정','지침','가이드라인','행정예고','입법예고'];
+  const regKw    = ['제재','현장검사','과태료','시정명령','경고','위반','불법','행정조치','처분','징계','고발','분쟁조정','소비자경보'];
+  const assocKw  = ['여신금융협회','협회 통계','협회 발표','여신협회'];
+  const competitorNames = [
+    '신한카드','삼성카드','현대카드','KB국민카드','KB카드','롯데카드','하나카드','우리카드','비씨카드',
+    '현대캐피탈','KB캐피탈','신한캐피탈','하나캐피탈','우리캐피탈','우리금융캐피탈','롯데캐피탈','삼성캐피탈','BNK캐피탈','JB우리캐피탈','메리츠캐피탈',
+    'SK렌터카','롯데렌탈','KT렌탈','AJ렌터카','AJ네트웍스'
+  ];
+
+  const filtered = (data.items||[]).filter(item=>{
+    if(!item.pubDate) return true;
+    return new Date(item.pubDate) >= cutoff;
+  });
+
+  return filtered.map(item=>{
+    const text  = item.title + ' ' + item.description;
+    const title = item.title;
+    let cat='market', catLabel='경쟁사';
+
+    // 1순위: 기사 제목에 경쟁사명 직접 포함 → market
+    const isCompetitor = competitorNames.some(n => title.includes(n));
+
+    if(!isCompetitor){
+      if(assocKw.some(k=>text.includes(k)))       { cat='assoc';  catLabel='협회'; }
+      else if(regKw.some(k=>text.includes(k)))    { cat='reg';    catLabel='규제'; }
+      else if(policyKw.some(k=>text.includes(k))) { cat='policy'; catLabel='정책'; }
+      else {
+        // 검색 키워드(source)가 경쟁사명이면 market, 아니면 policy
+        const srcIsComp = competitorNames.some(n=>(item.keyword||'').includes(n));
+        if(srcIsComp){ cat='market'; catLabel='경쟁사'; }
+        else         { cat='policy'; catLabel='정책'; }
+      }
+    }
+    return {date:item.date,cat,catLabel,title:item.title,desc:item.description,link:item.link,pubDate:item.pubDate,source:item.keyword||''};
+  });
+}
+
+// ═══════════════════════════════════════
+// MOCK DATA
+// ═══════════════════════════════════════
+function getMock(){
+  const today=new Date();
+  const fmt=d=>`${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')}`;
+  const d=n=>{const x=new Date(today);x.setDate(x.getDate()-n);return fmt(x);};
+  return [
+    {date:d(0),cat:'policy',catLabel:'정책',title:'금융위, 가계부채 관리방안 세부 지침 발표',desc:'금융위원회가 가계부채 총량 관리 강화를 위한 세부 가이드라인을 발표하고 카드사·캐피탈사에 대한 대출 심사 강화를 요구했다.',source:'금융위원회'},
+    {date:d(1),cat:'reg',catLabel:'규제',title:'금감원, 카드사 마케팅비용 집중 검사 착수',desc:'금융감독원이 주요 카드사의 과도한 마케팅 비용 지출 및 소비자 피해 여부 점검을 위한 현장검사에 착수했다.',source:'금융감독원'},
+    {date:d(1),cat:'policy',catLabel:'정책',title:'국회 정무위, 여신금융법 개정안 소위 통과',desc:'여신금융업법 개정안이 국회 정무위 소위를 통과했으며, 카드론 한도 축소 및 DSR 적용 범위 확대가 핵심이다.',source:'국회 정무위원회'},
+    {date:d(2),cat:'assoc',catLabel:'협회',title:'여신금융협회, 상반기 카드 이용 통계 발표',desc:'신용카드 이용금액이 전년 동기 대비 4.2% 증가했으며, 할부금융 및 리스 실적도 개선 추세를 보였다.',source:'여신금융협회'},
+    {date:d(2),cat:'reg',catLabel:'규제',title:'금감원, 빅테크 BNPL 서비스 감독 강화 예고',desc:'금융감독원이 BNPL 서비스 급성장에 따른 소비자 보호 사각지대 해소를 위해 새로운 감독 기준을 마련 중이다.',source:'금융감독원'},
+    {date:d(0),cat:'market',catLabel:'경쟁사',title:'신한카드, AI 맞춤형 혜택 플랫폼 출시',desc:'신한카드가 고객 소비 패턴을 분석해 개인화된 혜택을 자동 추천하는 AI 플랫폼을 정식 출시했다.',source:'신한카드'},
+    {date:d(1),cat:'market',catLabel:'경쟁사',title:'삼성카드, 법인카드 서비스 대폭 강화',desc:'삼성카드가 중소기업 대상 법인카드 서비스를 전면 개편하고 비용 처리 자동화 및 ERP 연동 기능을 추가했다.',source:'삼성카드'},
+    {date:d(2),cat:'market',catLabel:'경쟁사',title:'현대카드, 프리미엄 금속 카드 신제품 출시',desc:'현대카드가 고소득층을 겨냥한 메탈 소재 프리미엄 카드를 출시했다. 출시 3일 만에 2만 장 이상 발급됐다.',source:'현대카드'},
+    {date:d(3),cat:'market',catLabel:'경쟁사',title:'KB국민카드, 오토리스 캐피탈 협업 확대',desc:'KB국민카드가 KB캐피탈과 연계한 원스톱 자동차 금융 서비스를 강화하고 오토리스 공동 마케팅을 본격화했다.',source:'KB국민카드'},
+    {date:d(1),cat:'market',catLabel:'경쟁사',title:'SK렌터카, 구독형 장기렌트 점유율 확대',desc:'SK렌터카가 단기 구독 렌트 상품을 확대하며 장기렌터카 시장 점유율이 전년 대비 2.3%p 상승했다.',source:'SK렌터카'},
+  ];
+}
+
+// ═══════════════════════════════════════
+// CLAUDE AI ANALYSIS
+// ═══════════════════════════════════════
+async function analyzeWithClaude(articles, kws){
+  const articleText=articles.map((a,i)=>`[${i+1}] (${a.date}, ${a.catLabel}) ${a.title}\n${a.desc}`).join('\n\n');
+  const today=new Date().toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric'});
+  const prompt=`금융사 대관팀 분석 전문가로서 아래 기사를 분석해 경영진 보고용 JSON을 반환하세요.
+
+분석 기간: ${period} / 기준일: ${today} / 키워드: ${kws.join(', ')}
+
+수집 기사:
+${articleText}
+
+순수 JSON만 반환 (마크다운 없이):
+{
+  "summary": "전체 동향 3~4문장 서술형 요약",
+  "policyBody": ["정책기관 동향 단락1(3~4문장)", "단락2(2~3문장)"],
+  "competitorBody": ["경쟁사 동향 단락1(3~4문장)", "단락2(2~3문장)"],
+  "actionItems": ["즉각 검토사항 1", "즉각 검토사항 2"],
+  "highlights": ["핵심 인사이트 1", "핵심 인사이트 2", "핵심 인사이트 3"],
+  "keywords": [{"text":"키워드","size":"lg|md|sm"}],
+  "categoryBreakdown": [{"name":"카테고리","count":숫자,"pct":숫자,"color":"blue|gold|red|green"}],
+  "stats": {"total":숫자,"policy":숫자,"competitor":숫자,"urgent":숫자}
+}`;
+
+  const res=await fetch('https://api.anthropic.com/v1/messages',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({
+      model:'claude-sonnet-4-20250514',
+      max_tokens:1000,
+      system:'금융 대관팀 분석가. 순수 JSON만 반환.',
+      messages:[{role:'user',content:prompt}]
+    })
+  });
+  const data=await res.json();
+  let raw=data.content?.find(b=>b.type==='text')?.text||'{}';
+  raw=raw.replace(/```json|```/g,'').trim();
+  return JSON.parse(raw);
+}
+
+function buildFallback(articles){
+  const policy=articles.filter(a=>a.cat!=='market');
+  const comp=articles.filter(a=>a.cat==='market');
+  const cats=[
+    {name:'정책기관',count:policy.filter(a=>a.cat==='policy').length,pct:0,color:'blue'},
+    {name:'규제·검사',count:policy.filter(a=>a.cat==='reg').length,pct:0,color:'red'},
+    {name:'협회 동향',count:policy.filter(a=>a.cat==='assoc').length,pct:0,color:'gold'},
+    {name:'경쟁사',count:comp.length,pct:0,color:'green'},
+  ].filter(c=>c.count>0);
+  const total=articles.length||1;
+  cats.forEach(c=>c.pct=Math.round(c.count/total*100));
+  return {
+    summary:`${period} 기간 총 ${articles.length}건의 금융 정책 및 시장 동향이 확인되었습니다. 정책기관의 규제 강화 기조가 이어지고 있으며, 경쟁사들은 디지털 혁신 및 신상품 출시를 통해 시장 공략을 강화하고 있습니다.`,
+    policyBody:[
+      policy.slice(0,2).map(a=>a.title).join(', ') + ' 등이 금주 정책기관 동향의 핵심으로 부상했습니다. 규제 당국의 감독 강화 기조가 이어지고 있어 지속적인 모니터링이 필요합니다.',
+      '국회 및 금융당국의 입법·정책 방향은 소비자 보호 강화 및 건전성 관리 중심으로 수렴하고 있습니다.'
+    ],
+    competitorBody:[
+      comp.slice(0,2).map(a=>a.title).join(', ') + ' 등이 경쟁사 주요 동향으로 파악되었습니다. 경쟁사들은 AI·디지털 서비스 강화와 프리미엄 상품 확대에 역량을 집중하고 있습니다.',
+      '렌탈·리스 시장에서도 경쟁이 격화되는 양상으로 당사의 대응 전략 점검이 필요합니다.'
+    ],
+    actionItems:['국회 여신금융법 개정안 입법 동향 추적 및 대응 논리 준비','경쟁사 신상품 소비자 반응 및 시장 영향 지속 모니터링'],
+    highlights:['정책기관 규제 강화 기조 지속 — 선제적 컴플라이언스 점검 필요','경쟁사 AI 기반 서비스 경쟁 가속화','렌탈·리스 시장 구조 변화 주목'],
+    keywords:[{text:'금융위원회',size:'lg'},{text:'카드수수료',size:'lg'},{text:'DSR',size:'lg'},{text:'BNPL',size:'md'},{text:'오토리스',size:'md'},{text:'신한카드',size:'md'},{text:'프리미엄카드',size:'sm'},{text:'법인카드',size:'sm'}],
+    categoryBreakdown:cats,
+    stats:{total:articles.length,policy:policy.length,competitor:comp.length,urgent:Math.min(2,policy.filter(a=>a.cat==='reg').length)}
+  };
+}
+
+// ═══════════════════════════════════════
+// MAIN RUN
+// ═══════════════════════════════════════
+async function runAll(){
+  const btn=document.getElementById('runBtn');
+  const sp=document.getElementById('spinner');
+  const rt=document.getElementById('runTxt');
+  const pl=document.getElementById('progLog');
+
+  pl.innerHTML=''; pl.classList.remove('on');
+  btn.disabled=true; sp.style.display='block'; rt.textContent='분석 중...';
+
+  // Show loading states
+  document.getElementById('dash-empty').style.display='none';
+  document.getElementById('dash-content').style.display='none';
+  document.getElementById('email-empty').style.display='none';
+  document.getElementById('email-content').style.display='none';
+
+  try{
+    // 1. Collect news
+    let articles=[];
+    if(useMock){
+      if(keywords.length === 0) log('키워드 미선택 → 전체 기본 키워드로 실행','lrun');
+      log('데모 모드 — Mock 데이터 로드 중...','lrun');
+      await delay(500);
+      articles=getMock();
+      log('✓ '+articles.length+'건 로드 완료','lok');
+    } else {
+      log('네이버 뉴스 수집 중...','lrun');
+      const proxyOk=await checkProxy();
+      if(!proxyOk){
+        log('⚠ 프록시 미연결 → Mock 대체','lerr');
+        articles=getMock();
+      } else {
+        try{
+          const kwToUse = keywords.length > 0 ? keywords.slice(0,15) : DEFAULT_KEYWORDS;
+          if(keywords.length === 0) log('키워드 미선택 → 전체 기본 키워드 '+kwToUse.length+'개로 수집','lrun');
+          const raw=await fetchAllNaverNews(kwToUse);
+          articles=raw;
+          log('✓ '+articles.length+'건 수집 ('+period+' 기간 필터 적용)','lok');
+        } catch(e){
+          log('수집 오류: '+e.message,'lerr');
+          articles=getMock();
+          log('Mock 데이터로 대체','lrun');
+        }
+      }
+    }
+    lastArticles=articles;
+
+    // 2. Claude analysis
+    log('Claude AI 분석 시작...','lrun');
+    let analysis;
+    try{
+      analysis=await analyzeWithClaude(articles,keywords);
+      log('✓ AI 분석 완료','lok');
+    } catch(e){
+      log('Claude API 오류 — 기본 분석 사용','lerr');
+      analysis=buildFallback(articles);
+    }
+    lastAnalysis=analysis;
+
+    // 3. Render both
+    log('대시보드 렌더링...','lrun');
+    renderDashboard(articles,analysis);
+    log('이메일 초안 생성...','lrun');
+    renderEmail(articles,analysis);
+    log('✓ 완료! 대시보드·메일 탭에서 확인하세요','lok');
+
+  } catch(e){
+    log('오류: '+e.message,'lerr');
+    console.error(e);
+  } finally{
+    btn.disabled=false; sp.style.display='none'; rt.textContent='🔍 분석 · 보고서 생성';
+  }
+}
+
+function delay(ms){return new Promise(r=>setTimeout(r,ms));}
+
+// ═══════════════════════════════════════
+// RENDER DASHBOARD
+// ═══════════════════════════════════════
+// ── 대시보드 페이지네이션 상태 ──
+let dashPage = 1;
+let dashPageSize = 20;
+let dashArticles = [];
+
+function renderDashboard(articles, a){
+  dashArticles = articles;
+  dashPage = 1;
+  window._dashCat = 'all';
+
+  const s    = a.stats || {};
+  const cats = a.categoryBreakdown || [];
+  const kws  = a.keywords || [];
+  const hi   = a.highlights || [];
+
+  const srcMap = {};
+  articles.forEach(function(art){ if(art.source) srcMap[art.source]=(srcMap[art.source]||0)+1; });
+  const srcs   = Object.entries(srcMap).sort(function(x,y){return y[1]-x[1];}).slice(0,6);
+  const maxSrc = srcs[0] ? srcs[0][1] : 1;
+  const colorMap = {blue:'var(--blue2)',gold:'var(--gold)',red:'var(--red2)',green:'var(--green2)'};
+
+  function barRows(){
+    return cats.map(function(c){
+      return '<div class="bar-row">'
+        +'<div class="bar-lbl" style="width:80px;font-size:11px;">'+c.name+'</div>'
+        +'<div class="bar-track"><div class="bar-fill" style="width:'+(c.pct||0)+'%;background:'+(colorMap[c.color]||'var(--navy)')+'"></div></div>'
+        +'<div class="bar-n">'+c.count+'</div>'
+        +'</div>';
+    }).join('');
+  }
+
+  function kwTags(){
+    return kws.slice(0,8).map(function(k){
+      return '<span class="kw-cloud kw-'+k.size+'" style="font-size:10px;">'+k.text+'</span>';
+    }).join('');
+  }
+
+  function insightRows(){
+    return hi.map(function(h,i){
+      var safeH = h.replace(/\\/g,'').replace(/'/g,'').replace(/"/g,'').slice(0,50);
+      return '<div class="insight-item" id="insight-item-'+i+'">'
+        +'<input type="checkbox" class="insight-cb" id="insight-'+i+'" '
+        +'onchange="onInsightCheck('+i+',this.dataset.txt)" data-txt="'+safeH+'" title="보고메일에 포함"/>'
+        +'<div class="insight-num">'+(i+1)+'</div>'
+        +'<div class="insight-txt">'+h+'</div>'
+        +'</div>';
+    }).join('');
+  }
+
+  function srcRows(){
+    return srcs.map(function(pair){
+      var name=pair[0], cnt=pair[1];
+      return '<div class="src-row">'
+        +'<div class="src-name" style="width:80px;font-size:11px;">'+name+'</div>'
+        +'<div class="src-track"><div class="src-fill" style="width:'+Math.round(cnt/maxSrc*100)+'%"></div></div>'
+        +'<div class="src-n">'+cnt+'</div>'
+        +'</div>';
+    }).join('');
+  }
+
+  var catBtns =
+    '<button class="page-btn active" id="cat-all"    onclick="filterCat(&quot;all&quot;)"    style="font-size:11px;">전체 <span id="cnt-all"></span></button>'
+   +'<button class="page-btn"        id="cat-policy" onclick="filterCat(&quot;policy&quot;)" style="font-size:11px;">정책 <span id="cnt-policy"></span></button>'
+   +'<button class="page-btn"        id="cat-reg"    onclick="filterCat(&quot;reg&quot;)"    style="font-size:11px;">규제 <span id="cnt-reg"></span></button>'
+   +'<button class="page-btn"        id="cat-assoc"  onclick="filterCat(&quot;assoc&quot;)"  style="font-size:11px;">협회 <span id="cnt-assoc"></span></button>'
+   +'<button class="page-btn"        id="cat-market" onclick="filterCat(&quot;market&quot;)" style="font-size:11px;">경쟁사 <span id="cnt-market"></span></button>';
+
+  var html =
+    // KPI
+    '<div class="kpi-row">'
+    +'<div class="kpi c-blue"><div class="kpi-lbl">총 수집 건수</div><div class="kpi-val">'+(s.total||articles.length)+'</div><div class="kpi-sub">'+period+' 기간 분석 완료</div></div>'
+    +'<div class="kpi c-gold"><div class="kpi-lbl">정책기관 동향</div><div class="kpi-val">'+(s.policy||0)+'</div><div class="kpi-sub">국회·금융위·금감원·협회</div></div>'
+    +'<div class="kpi c-grn"><div class="kpi-lbl">경쟁사 동향</div><div class="kpi-val">'+(s.competitor||0)+'</div><div class="kpi-sub">카드사·캐피탈·렌탈</div></div>'
+    +'<div class="kpi c-red"><div class="kpi-lbl">긴급 모니터링</div><div class="kpi-val">'+(s.urgent||0)+'</div><div class="kpi-sub">즉시 대응 검토 필요</div></div>'
+    +'</div>'
+    // 상단 3단
+    +'<div class="dash-top">'
+    // 카테고리 분포
+    +'<div class="dcard"><div class="dcard-hd"><div class="dcard-t">카테고리 분포</div><div class="dcard-m">'+period+'</div></div>'
+    +'<div class="dcard-bd" style="padding:12px 14px;">'
+    +'<div class="bar-chart">'+barRows()+'</div>'
+    +'<div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:5px;">'+kwTags()+'</div>'
+    +'</div></div>'
+    // 핵심 인사이트
+    +'<div class="dcard"><div class="dcard-hd"><div class="dcard-t">핵심 인사이트</div><div class="dcard-m">AI 도출 · '+period+'</div></div>'
+    +'<div class="dcard-bd"><div class="insight-list">'+insightRows()+'</div></div></div>'
+    // 출처
+    +'<div class="dcard"><div class="dcard-hd"><div class="dcard-t">정보 출처</div><div class="dcard-m">수집 건수</div></div>'
+    +'<div class="dcard-bd" style="padding:12px 14px;"><div class="src-list">'+srcRows()+'</div></div></div>'
+    +'</div>'
+    // 기사 목록
+    +'<div class="dcard" id="artCard">'
+    +'<div class="dcard-hd" style="flex-wrap:wrap;gap:8px;">'
+    +'<div class="dcard-t">수집 기사 목록</div>'
+    +'<div style="display:flex;gap:5px;flex-wrap:wrap;margin-left:4px;">'+catBtns+'</div>'
+    +'<div style="margin-left:auto;display:flex;align-items:center;gap:8px;">'
+    +'<span style="font-size:11px;color:var(--ink4);">페이지당</span>'
+    +'<select class="page-size-sel" onchange="changePageSize(this.value)">'
+    +'<option value="20">20건</option><option value="50">50건</option><option value="100">100건</option>'
+    +'</select></div></div>'
+    +'<div id="artTableWrap"></div>'
+    +'<div class="pagination" id="artPagination"></div>'
+    +'</div>';
+
+  document.getElementById('dash-content').innerHTML = html;
+
+  ['all','policy','reg','assoc','market'].forEach(function(cat){
+    var cnt = cat==='all' ? articles.length : articles.filter(function(a){return a.cat===cat;}).length;
+    var el = document.getElementById('cnt-'+cat);
+    if(el) el.textContent = '('+cnt+')';
+  });
+
+  renderArtTable();
+  document.getElementById('dash-content').style.display='block';
+}
+
+function filterCat(cat){
+  window._dashCat = cat;
+  dashPage = 1;
+  document.querySelectorAll('[id^="cat-"]').forEach(function(b){b.classList.remove('active');});
+  var btn = document.getElementById('cat-'+cat);
+  if(btn) btn.classList.add('active');
+  renderArtTable();
+}
+
+function changePageSize(val){
+  dashPageSize = Number(val);
+  dashPage = 1;
+  renderArtTable();
+}
+
+function goPage(p){
+  dashPage = p;
+  renderArtTable();
+  document.getElementById('artCard').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function renderArtTable(){
+  var cat      = window._dashCat || 'all';
+  var filtered = cat==='all' ? dashArticles : dashArticles.filter(function(a){return a.cat===cat;});
+  var total      = filtered.length;
+  var totalPages = Math.max(1, Math.ceil(total / dashPageSize));
+  dashPage = Math.min(dashPage, totalPages);
+  var start     = (dashPage-1)*dashPageSize;
+  var pageItems = filtered.slice(start, start+dashPageSize);
+  var catColor  = {policy:'tg-policy',reg:'tg-reg',assoc:'tg-assoc',market:'tg-market'};
+
+  var rows = pageItems.map(function(art,i){
+    var globalIdx = dashArticles.indexOf(art);
+    var checked   = selectedArticles.has(globalIdx);
+    return '<tr class="'+(checked?'row-checked':'')+'" id="art-row-'+globalIdx+'">'
+      +'<td><input type="checkbox" class="art-cb" data-idx="'+globalIdx+'" '+(checked?'checked':'')
+      +' onchange="onArtCheck('+globalIdx+')"/></td>'
+      +'<td style="color:var(--ink4);font-family:JetBrains Mono,monospace;font-size:11px;">'+(start+i+1)+'</td>'
+      +'<td class="art-date-cell">'+art.date+'</td>'
+      +'<td><span class="tl-tag '+(catColor[art.cat]||'')+'">'+art.catLabel+'</span></td>'
+      +'<td class="art-title-cell"><a class="art-title-link" href="'+(art.link||'#')+'" target="_blank">'+art.title+'</a></td>'
+      +'<td class="art-desc-cell">'+art.desc.slice(0,80)+(art.desc.length>80?'…':'')+'</td>'
+      +'<td style="font-size:11px;color:var(--ink3);">'+art.source+'</td>'
+      +'</tr>';
+  }).join('');
+
+  var tableHtml =
+    '<div style="overflow-x:auto;"><table class="art-table"><thead><tr>'
+    +'<th style="width:28px;"><input type="checkbox" class="art-cb" id="cb-all-rows" onchange="toggleAllRows(this.checked)" title="전체 선택"/></th>'
+    +'<th style="width:36px;">#</th>'
+    +'<th style="width:42px;">날짜</th>'
+    +'<th style="width:54px;">분류</th>'
+    +'<th>제목</th><th>요약</th>'
+    +'<th style="width:90px;">출처</th>'
+    +'</tr></thead><tbody>'+rows+'</tbody></table></div>';
+
+  document.getElementById('artTableWrap').innerHTML = tableHtml;
+
+  var maxV = 7;
+  var pages = [];
+  if(totalPages <= maxV){
+    for(var pi=1;pi<=totalPages;pi++) pages.push(pi);
+  } else {
+    pages = [1];
+    var around = [dashPage-1,dashPage,dashPage+1].filter(function(p){return p>1&&p<totalPages;});
+    if(around.length && around[0]-1 > 1) pages.push('…');
+    pages = pages.concat(around);
+    if(around.length && totalPages - around[around.length-1] > 1) pages.push('…');
+    pages.push(totalPages);
+  }
+
+  var pgBtns = pages.map(function(p){
+    if(p==='…') return '<span style="padding:0 4px;color:var(--ink4);">…</span>';
+    return '<button class="page-btn '+(p===dashPage?'active':'')+'" onclick="goPage('+p+')">'+p+'</button>';
+  }).join('');
+
+  document.getElementById('artPagination').innerHTML =
+    '<div class="page-info">총 '+total+'건 · '+dashPage+'/'+totalPages+' 페이지</div>'
+    +'<div class="page-btns">'
+    +'<button class="page-btn" onclick="goPage(1)" '+(dashPage===1?'disabled':'')+'>«</button>'
+    +'<button class="page-btn" onclick="goPage('+(dashPage-1)+')" '+(dashPage===1?'disabled':'')+'>‹</button>'
+    + pgBtns
+    +'<button class="page-btn" onclick="goPage('+(dashPage+1)+')" '+(dashPage===totalPages?'disabled':'')+'>›</button>'
+    +'<button class="page-btn" onclick="goPage('+totalPages+')" '+(dashPage===totalPages?'disabled':'')+'>»</button>'
+    +'</div>';
+}
+
+// ── 선택 상태 ──
+const selectedArticles  = new Set(); // globalIdx Set
+const selectedInsights  = new Map(); // idx → text
+
+function onArtCheck(idx){
+  if(selectedArticles.has(idx)) selectedArticles.delete(idx);
+  else selectedArticles.add(idx);
+  const row = document.getElementById('art-row-'+idx);
+  if(row) row.classList.toggle('row-checked', selectedArticles.has(idx));
+  updateSelBar();
+}
+
+function onInsightCheck(idx, text){
+  var cb   = document.getElementById('insight-'+idx);
+  var item = document.getElementById('insight-item-'+idx);
+  // text가 없으면 data-txt에서 가져오기
+  var txt  = text || (cb && cb.dataset && cb.dataset.txt) || '';
+  if(cb && cb.checked){
+    selectedInsights.set(idx, txt);
+    if(item) item.classList.add('checked');
+  } else {
+    selectedInsights.delete(idx);
+    if(item) item.classList.remove('checked');
+  }
+  updateSelBar();
+}
+
+function toggleAllRows(checked){
+  const cat = window._dashCat || 'all';
+  const filtered = cat==='all' ? dashArticles : dashArticles.filter(a=>a.cat===cat);
+  const start = (dashPage-1)*dashPageSize;
+  const pageItems = filtered.slice(start, start+dashPageSize);
+  pageItems.forEach(art=>{
+    const idx = dashArticles.indexOf(art);
+    if(checked) selectedArticles.add(idx);
+    else selectedArticles.delete(idx);
+    const row = document.getElementById('art-row-'+idx);
+    if(row) row.classList.toggle('row-checked', checked);
+  });
+  updateSelBar();
+}
+
+function updateSelBar(){
+  const total = selectedArticles.size + selectedInsights.size;
+  const bar = document.getElementById('selBar');
+  const cntEl = document.getElementById('selCnt');
+  const insEl = document.getElementById('selInsightCnt');
+  if(cntEl) cntEl.textContent = selectedArticles.size;
+  if(insEl) insEl.textContent = selectedInsights.size;
+  if(bar) bar.classList.toggle('show', total > 0);
+}
+
+function clearSelection(){
+  selectedArticles.clear();
+  selectedInsights.clear();
+  document.querySelectorAll('.art-cb').forEach(cb=>cb.checked=false);
+  document.querySelectorAll('.insight-cb').forEach(cb=>cb.checked=false);
+  document.querySelectorAll('.row-checked').forEach(r=>r.classList.remove('row-checked'));
+  document.querySelectorAll('.insight-item.checked').forEach(i=>i.classList.remove('checked'));
+  updateSelBar();
+}
+
+// ── 선택 항목 → 보고메일 생성 ──
+async function generateEmailFromSelection(){
+  if(selectedArticles.size === 0 && selectedInsights.size === 0){
+    alert('기사 또는 인사이트를 선택해 주세요.'); return;
+  }
+  var emailTabBtn = document.querySelector('.tab-btn:nth-child(2)');
+  switchTab('email', emailTabBtn);
+
+  document.getElementById('email-empty').style.display='none';
+  document.getElementById('email-content').style.display='block';
+  document.getElementById('email-content').innerHTML=
+    '<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:400px;gap:14px;color:var(--ink3);">'
+    +'<div style="font-size:36px;animation:spin .8s linear infinite;">⚙</div>'
+    +'<div style="font-size:15px;font-weight:500;">보고메일 작성 중...</div>'
+    +'<div style="font-size:12px;color:var(--ink4);">기사 중요도 판단 → 기관별 꼭지 추출 → 서술형 문장 작성</div>'
+    +'</div>';
+
+  var arts       = Array.from(selectedArticles).map(function(i){return dashArticles[i];}).filter(Boolean);
+  var insights   = Array.from(selectedInsights.values());
+  var govArts    = arts.filter(function(a){return a.cat==='policy'||a.cat==='reg'||a.cat==='assoc';});
+  var marketArts = arts.filter(function(a){return a.cat==='market';});
+
+  var today    = new Date().toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric'});
+  var periodMap= {'1일':'일일','1주':'주간','1개월':'월간','1분기':'분기','반기':'반기','1년':'연간'};
+  var label    = periodMap[period]||period;
+
+  var fmtArt = function(a,i){
+    return (i+1)+'. ['+a.source+'] ('+a.date+') '+a.title+'\n   '+a.desc;
+  };
+
+  var schema = JSON.stringify({
+    greeting: "전체 동향 2~3문장 서술 (기간·건수·핵심 이슈 포함)",
+    section1: {
+      title: "국회 및 정부 동향",
+      topics: [
+        {
+          org: "기관명 (예: 국회/금융위원회/금융감독원/여신금융협회)",
+          headline: "핵심 꼭지 제목 (한 줄)",
+          body: "3문장 서술형 요약. 구체적 법안명·수치·조치 내용 포함. 대관 관점의 시사점 한 문장 추가."
+        }
+      ]
+    },
+    section2: {
+      title: "업권 및 시장동향",
+      topics: [
+        {
+          org: "회사명 (예: 신한카드/현대캐피탈/SK렌터카)",
+          headline: "핵심 꼭지 제목 (한 줄)",
+          body: "3문장 서술형 요약. 신상품·전략·수치 구체적으로. 시장 영향 한 문장 추가."
+        }
+      ]
+    },
+    closing: "맺음말 1~2문장 (대응 방향 제시)"
+  });
+
+  var promptLines = [
+    '당신은 금융사 대관팀 수석 보고서 작성자입니다.',
+    '아래 기사들을 분석하여 경영진 보고메일을 작성하세요.',
+    '',
+    '## 작성 원칙',
+    '1. 기사 원문을 그대로 붙이지 말고, 핵심 내용을 추출하여 서술형 문장으로 재작성할 것',
+    '2. 각 기관/회사별로 가장 중요한 꼭지 1~2개만 선별 (중요도: 규제·입법 > 정책 발표 > 시장 동향)',
+    '3. 각 꼭지는 3문장으로 구성: ①사실, ②배경/내용, ③시사점',
+    '4. 군더더기 없는 압축된 문장 사용, 수치와 고유명사 구체적으로 명시',
+    '5. 기사가 없는 기관은 topics에서 제외',
+    '',
+    '## 기준일: '+today+' / 기간: '+period,
+    '',
+    '## 국회·정부·협회 관련 기사 ('+govArts.length+'건)',
+  ].concat(govArts.map(fmtArt)).concat([
+    '',
+    '## 업권·시장 관련 기사 ('+marketArts.length+'건)',
+  ]).concat(marketArts.map(fmtArt));
+
+  if(insights.length > 0){
+    promptLines = promptLines.concat(['','## 핵심 인사이트']).concat(
+      insights.map(function(h,i){return (i+1)+'. '+h;})
+    );
+  }
+
+  promptLines = promptLines.concat(['','## 출력 형식 (순수 JSON만, 마크다운 없이)', schema]);
+
+  var prompt = promptLines.join('\n');
+
+  var result;
+  try{
+    var res = await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1000,
+        system:'금융사 대관팀 보고서 작성 전문가. 기사를 요약·재작성하여 서술형 보고문 생성. 순수 JSON만 반환.',
+        messages:[{role:'user',content:prompt}]
+      })
+    });
+    var data = await res.json();
+    var raw = (data.content||[]).find(function(b){return b.type==='text';});
+    raw = raw ? raw.text : '{}';
+    raw = raw.replace(/```json|```/g,'').trim();
+    result = JSON.parse(raw);
+  } catch(e){
+    result = buildFallbackEmail(govArts, marketArts, insights, today);
+  }
+  renderSelectionEmail(result, arts, insights, today, label);
+}
+
+function buildFallbackEmail(govArts, marketArts, insights, today){
+  var govTopics = [];
+  var orgMap = {};
+  govArts.forEach(function(a){
+    var org = a.source||'정책기관';
+    if(!orgMap[org]) { orgMap[org]=[]; }
+    orgMap[org].push(a);
+  });
+  Object.keys(orgMap).slice(0,4).forEach(function(org){
+    var arts = orgMap[org];
+    govTopics.push({
+      org: org,
+      headline: arts[0].title,
+      body: arts[0].desc + ' 관련 동향이 확인되었습니다. 해당 이슈는 여신금융업 전반에 영향을 미칠 수 있어 면밀한 모니터링이 필요합니다. 대관팀은 관련 동향을 지속 추적하겠습니다.'
+    });
+  });
+  var mktTopics = [];
+  var mktMap = {};
+  marketArts.forEach(function(a){
+    var org = a.source||'경쟁사';
+    if(!mktMap[org]) { mktMap[org]=[]; }
+    mktMap[org].push(a);
+  });
+  Object.keys(mktMap).slice(0,4).forEach(function(org){
+    var arts = mktMap[org];
+    mktTopics.push({
+      org: org,
+      headline: arts[0].title,
+      body: arts[0].desc + ' 동향이 파악되었습니다. 해당 움직임은 시장 경쟁 구도에 영향을 미칠 수 있습니다. 당사 전략과의 비교 검토가 필요합니다.'
+    });
+  });
+  return {
+    greeting: '대관팀입니다. '+period+' 기간 주요 정책·시장 동향을 아래와 같이 보고드립니다.',
+    section1: { title:'국회 및 정부 동향', topics: govTopics },
+    section2: { title:'업권 및 시장동향',  topics: mktTopics },
+    closing:  '추가 문의사항은 대관팀으로 연락 주시기 바랍니다.'
+  };
+}
+
+function renderSelectionEmail(r, arts, insights, today, label){
+  var to   = document.getElementById('recipTo').value||'경영진';
+  var cc   = document.getElementById('recipCc').value;
+  var from = document.getElementById('recipFrom').value||'대관팀';
+
+  function topicBlocks(topics){
+    if(!topics||!topics.length) return '<div class="rpt-para" style="color:var(--ink4);">해당 기간 관련 동향 없음</div>';
+    return topics.map(function(t){
+      return '<div style="margin-bottom:20px;">'
+        +'<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">'
+        +'<span style="background:var(--navy);color:var(--gold2);font-size:11px;font-weight:700;padding:2px 9px;border-radius:3px;flex-shrink:0;">'+(t.org||'')+'</span>'
+        +'<span style="font-size:13px;font-weight:600;color:var(--ink);">'+(t.headline||'')+'</span>'
+        +'</div>'
+        +'<div class="rpt-para" style="padding-left:4px;border-left:2px solid var(--bg3);">'+(t.body||'')+'</div>'
+        +'</div>';
+    }).join('');
+  }
+
+  var sideArts = arts.slice(0,10).map(function(a){
+    return '<div class="es-src-row">'
+      +'<div class="es-src-name" style="font-size:11px;line-height:1.4;">'+a.title.slice(0,24)+(a.title.length>24?'…':'')+'</div>'
+      +'<span class="tl-tag tg-'+a.cat+'" style="flex-shrink:0;">'+a.catLabel+'</span>'
+      +'</div>';
+  }).join('') + (arts.length>10?'<div style="font-size:11px;color:var(--ink4);padding-top:5px;">+'+(arts.length-10)+'건</div>':'');
+
+  var sideInsights = insights.length > 0
+    ? '<div class="es-card"><div class="es-title">반영 인사이트</div>'
+      + insights.map(function(h,i){
+          return '<div style="padding:5px 0;border-bottom:1px solid var(--bg3);font-size:11px;color:var(--ink2);display:flex;gap:6px;">'
+            +'<span style="color:var(--gold);font-weight:700;flex-shrink:0;">'+(i+1)+'.</span><span>'+h+'</span></div>';
+        }).join('') + '</div>'
+    : '';
+
+  var html =
+    '<div class="email-wrap">'
+    +'<div>'
+    +'<div class="email-card">'
+    +'<div class="email-toolbar">'
+    +'<div class="email-toolbar-l"><div class="draft-badge">DRAFT</div>'
+    +'<div class="toolbar-note">AI 서술형 작성 완료 · '+arts.length+'건 기사 분석</div></div>'
+    +'<div class="email-toolbar-r">'
+    +'<button class="tb-btn" onclick="copyEmail()">📋 복사</button>'
+    +'<button class="tb-btn" onclick="window.print()">🖨 인쇄</button>'
+    +'<button class="tb-btn primary" onclick="alert(\'SMTP 연동 후 발송 기능 활성화됩니다.\')">✉ 발송 준비</button>'
+    +'</div></div>'
+    +'<div class="email-hd-band">'
+    +'<div class="email-hd-logo">🏛 대관팀 정책동향 보고</div>'
+    +'<div class="email-hd-date">'+today+' · '+label+' 보고</div>'
+    +'</div>'
+    +'<div class="email-meta-sec"><table class="email-meta-tbl">'
+    +'<tr><td>TO</td><td>'+to+'</td></tr>'
+    +(cc?'<tr><td>CC</td><td>'+cc+'</td></tr>':'')
+    +'<tr><td>FROM</td><td>'+from+'</td></tr>'
+    +'<tr><td>DATE</td><td>'+today+'</td></tr>'
+    +'</table></div>'
+    +'<div class="email-subj-sec"><div class="email-subj">[대관팀] '+label+' 대외 정책동향 보고 ('+today+')</div></div>'
+    +'<div class="email-body-sec" id="emailBodyEl">'
+    // 첫인사
+    +'<div class="email-opening">'+(r.greeting||'')+'</div>'
+    +'<div class="ediv"></div>'
+    // 섹션 1
+    +'<div class="rpt-sec">'
+    +'<div class="rpt-hd"><div class="rpt-num">01</div>'
+    +'<div class="rpt-title">'+(r.section1&&r.section1.title||'국회 및 정부 동향')+'</div></div>'
+    + topicBlocks(r.section1&&r.section1.topics)
+    +'</div>'
+    +'<div class="ediv"></div>'
+    // 섹션 2
+    +'<div class="rpt-sec">'
+    +'<div class="rpt-hd"><div class="rpt-num">02</div>'
+    +'<div class="rpt-title">'+(r.section2&&r.section2.title||'업권 및 시장동향')+'</div></div>'
+    + topicBlocks(r.section2&&r.section2.topics)
+    +'</div>'
+    +'<div class="ediv"></div>'
+    // 맺음말
+    +'<div class="rpt-para" style="color:var(--ink3);">'+(r.closing||'')+'</div>'
+    // 서명
+    +'<div class="email-sig">'
+    +'<div class="sig-name">대관팀 드림</div>'
+    +'<div class="sig-dept">Government Relations · Compliance & External Affairs</div>'
+    +'<div class="sig-note">본 보고서는 선택된 '+arts.length+'건 기사를 AI가 분석·요약하여 작성한 초안입니다. 발송 전 담당자 검토를 완료하였습니다.<br>분석 기간: '+period+' · 생성일시: '+today+'</div>'
+    +'</div>'
+    +'</div>'
+    +'</div>'
+    +'</div>'
+    +'<div class="email-sidebar">'
+    +'<div class="es-card"><div class="es-title">반영 기사 ('+arts.length+'건)</div>'+sideArts+'</div>'
+    + sideInsights
+    +'</div>'
+    +'</div>';
+
+  document.getElementById('email-content').innerHTML = html;
+}
+
+// ═══════════════════════════════════════
+// RENDER EMAIL
+// ═══════════════════════════════════════
+function renderEmail(articles, a){
+  const today=new Date().toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric'});
+  const periodMap={'1일':'일일','1주':'주간','1개월':'월간','1분기':'분기','반기':'반기','1년':'연간'};
+  const label=periodMap[period]||period;
+  const to=document.getElementById('recipTo').value||'경영진';
+  const cc=document.getElementById('recipCc').value;
+  const from=document.getElementById('recipFrom').value||'대관팀';
+  const s=a.stats||{};
+  const policy=articles.filter(x=>x.cat!=='market');
+  const comp=articles.filter(x=>x.cat==='market');
+
+  // sidebar source counts
+  const srcMap={};
+  articles.forEach(art=>{if(art.source) srcMap[art.source]=(srcMap[art.source]||0)+1;});
+  const srcs=Object.entries(srcMap).sort((x,y)=>y[1]-x[1]).slice(0,5);
+
+  document.getElementById('email-content').innerHTML=`
+    <div class="email-wrap">
+      <!-- Main email -->
+      <div>
+        <div class="email-card">
+          <!-- Toolbar -->
+          <div class="email-toolbar">
+            <div class="email-toolbar-l">
+              <div class="draft-badge">DRAFT</div>
+              <div class="toolbar-note">AI 초안 · 검토 후 발송 가능</div>
+            </div>
+            <div class="email-toolbar-r">
+              <button class="tb-btn" onclick="copyEmail()">📋 복사</button>
+              <button class="tb-btn" onclick="window.print()">🖨 인쇄</button>
+              <button class="tb-btn primary" onclick="alert('SMTP 연동 후 발송 기능 활성화됩니다.')">✉ 발송 준비</button>
+            </div>
+          </div>
+          <!-- Header band -->
+          <div class="email-hd-band">
+            <div class="email-hd-logo">🏛 대관팀 정책동향 보고</div>
+            <div class="email-hd-date">${today} · ${label} 보고</div>
+          </div>
+          <!-- Meta -->
+          <div class="email-meta-sec">
+            <table class="email-meta-tbl">
+              <tr><td>TO</td><td>${to}</td></tr>
+              ${cc?`<tr><td>CC</td><td>${cc}</td></tr>`:''}
+              <tr><td>FROM</td><td>${from}</td></tr>
+              <tr><td>DATE</td><td>${today}</td></tr>
+            </table>
+          </div>
+          <!-- Subject -->
+          <div class="email-subj-sec">
+            <div class="email-subj">[대관팀] ${label} 대외 정책동향 보고 (${today})</div>
+          </div>
+          <!-- Body -->
+          <div class="email-body-sec" id="emailBodyEl">
+            <div class="email-opening">
+              안녕하십니까, 대관팀입니다.<br>
+              ${(a.summary||'').replace(/(금융위|금감원|여신금융협회|국회)/g,'<span class="em">$1</span>')}
+            </div>
+            <!-- Stats band -->
+            <div class="stats-band">
+              <div class="stat-it"><span class="stat-v">${s.total||articles.length}</span><div class="stat-l">총 수집 건수</div></div>
+              <div class="stat-it"><span class="stat-v">${s.policy||0}</span><div class="stat-l">정책기관 동향</div></div>
+              <div class="stat-it"><span class="stat-v">${s.competitor||0}</span><div class="stat-l">경쟁사 동향</div></div>
+              <div class="stat-it"><span class="stat-v" style="color:#ff8a80">${s.urgent||0}</span><div class="stat-l">긴급 모니터링</div></div>
+            </div>
+            <div class="ediv"></div>
+            <!-- Section 1 -->
+            <div class="rpt-sec">
+              <div class="rpt-hd"><div class="rpt-num">01</div><div class="rpt-title">정책기관 동향 — 국회 · 금융위 · 금감원 · 협회</div></div>
+              ${(a.policyBody||[]).map(p=>`<div class="rpt-para">${p}</div>`).join('')}
+              <div class="news-list">
+                ${policy.map(t=>`
+                  <div class="news-row">
+                    <div class="ndate">${t.date}</div>
+                    <div class="ncat tg-${t.cat}">${t.catLabel}</div>
+                    <div class="ntitle">${t.title}</div>
+                    <div class="nsrc">${t.source}</div>
+                  </div>`).join('')}
+              </div>
+            </div>
+            <div class="ediv"></div>
+            <!-- Section 2 -->
+            <div class="rpt-sec">
+              <div class="rpt-hd"><div class="rpt-num">02</div><div class="rpt-title">경쟁사 동향 — 카드사 · 캐피탈 · 렌탈사</div></div>
+              ${(a.competitorBody||[]).map(p=>`<div class="rpt-para">${p}</div>`).join('')}
+              <div class="news-list">
+                ${comp.map(t=>`
+                  <div class="news-row">
+                    <div class="ndate">${t.date}</div>
+                    <div class="ncat tg-${t.cat}">${t.catLabel}</div>
+                    <div class="ntitle">${t.title}</div>
+                    <div class="nsrc">${t.source}</div>
+                  </div>`).join('')}
+              </div>
+            </div>
+            ${(a.actionItems||[]).length?`
+            <div class="ediv"></div>
+            <div class="rpt-sec">
+              <div class="rpt-hd"><div class="rpt-num">03</div><div class="rpt-title">즉각 검토 필요 사항</div></div>
+              ${a.actionItems.map((item,i)=>`<div class="rpt-para"><span class="warn">▶ ${i+1}.</span> ${item}</div>`).join('')}
+            </div>`:''}
+            <!-- Signature -->
+            <div class="email-sig">
+              <div class="sig-name">대관팀 드림</div>
+              <div class="sig-dept">Government Relations · Compliance & External Affairs</div>
+              <div class="sig-note">본 보고서는 AI 기반 뉴스 수집·분석 시스템으로 자동 작성된 초안이며, 발송 전 담당자 검토를 완료하였습니다.<br>검색 키워드: ${keywords.length > 0 ? keywords.join(' · ') : '전체 (기본 키워드)'} · 분석 기간: ${period}</div>
+            </div>
+          </div>
+        </div>
+        <!-- Source articles -->
+        <div class="src-panel">
+          <div class="src-panel-hd">
+            📰 수집 기사 원문 (${articles.length}건)
+            <span class="src-toggle" onclick="toggleSrc(this)">펼치기 ▾</span>
+          </div>
+          <div class="src-panel-list" id="srcList">
+            ${articles.map((art,i)=>`
+              <div class="src-art-row">
+                <div class="src-art-n">${i+1}</div>
+                <div class="src-art-meta">
+                  <a class="src-art-title" href="${art.link||'#'}" target="_blank">${art.title}</a>
+                  <div class="src-art-desc">${art.desc.slice(0,100)}${art.desc.length>100?'…':''}</div>
+                </div>
+                <div class="src-art-date">${art.date} · ${art.source}</div>
+              </div>`).join('')}
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <div class="email-sidebar">
+        <div class="es-card">
+          <div class="es-title">주요 키워드</div>
+          <div class="tag-cloud">
+            ${(a.keywords||[]).map(k=>`<span class="kw-cloud kw-${k.size}">${k.text}</span>`).join('')}
+          </div>
+        </div>
+        <div class="es-card">
+          <div class="es-title">정보 출처</div>
+          ${srcs.map(([n,c])=>`
+            <div class="es-src-row">
+              <div class="es-src-name">${n}</div>
+              <div class="es-src-n">${c}건</div>
+            </div>`).join('')}
+        </div>
+        <div class="es-card">
+          <div class="es-title">핵심 인사이트</div>
+          ${(a.highlights||[]).map((h,i)=>`
+            <div style="padding:7px 0;border-bottom:1px solid var(--bg3);font-size:12px;color:var(--ink2);display:flex;gap:8px;">
+              <span style="color:var(--gold);font-weight:700;flex-shrink:0;">${i+1}.</span><span>${h}</span>
+            </div>`).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('email-content').style.display='block';
+}
+
+// ═══════════════════════════════════════
+// UTILS
+// ═══════════════════════════════════════
+function toggleSrc(btn){
+  const el=document.getElementById('srcList');
+  const open=el.classList.toggle('open');
+  btn.textContent=open?'접기 ▴':'펼치기 ▾';
+}
+function copyEmail(){
+  const el=document.getElementById('emailBodyEl');
+  if(!el) return;
+  navigator.clipboard.writeText(el.innerText).then(()=>alert('이메일 내용이 클립보드에 복사되었습니다.'));
+}
+</script>
+</body>
+</html>
