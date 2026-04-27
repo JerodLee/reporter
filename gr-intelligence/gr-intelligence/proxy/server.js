@@ -19,7 +19,7 @@ const fs      = require('fs');
 const envPath = path.join(__dirname, '.env');
 if (fs.existsSync(envPath)) {
   fs.readFileSync(envPath, 'utf8').split('\n').forEach(line => {
-    const [key, ...vals] = line.split('=');
+    const [key, ...vals] = line.split('=');h
     if (key && vals.length) process.env[key.trim()] = vals.join('=').trim();
   });
 }
@@ -33,6 +33,7 @@ app.use(cors({
   methods: ['GET'],
 }));
 app.use(express.json());
+app.use(express.static(path.join(__dirname, '../client')));
 
 // ── 로깅 미들웨어 ──
 app.use((req, _res, next) => {
